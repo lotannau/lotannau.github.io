@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heavy vehicle registration · Lotanna Udoji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="site-head">
+    <div class="id"><a href="index.html">Lotanna U.</a></div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <a class="back" href="index.html#work">← Work</a>
+
+  <main>
+    <section class="case-hero">
+      <p class="case-kicker">Heavy vehicle registration</p>
+      <h1>Letting dealers register heavier commercial vehicles without stocking validation stickers</h1>
+      <p class="lead">Copying the service-counter model, with sticker stock in every dealership, would have raised the cost per unit from $0.25 to $1.86 and added a new kind of controlled stock to manage. I designed a model that avoided both.</p>
+      <div class="outcomes">
+        <div><span class="big">$0.25, not $1.86</span><span class="label">cost per unit: a projected 644% rise from stocking dealerships, avoided</span></div>
+        <div><span class="big">No stickers</span><span class="label">held or reconciled by dealerships</span></div>
+        <div><span class="big">+1%</span><span class="label">of Ontario's vehicle registrations within DDR's reach</span></div>
+      </div>
+      <figure class="cover frame"><img src="img/hcv/validation-found.webp" alt="New vehicle registration, Heavy commercial validation step: an existing plate validation is found with its expiry date and plate number, the dealer is asked whether to extend the validation period, and a note says the sticker will be mailed to the registrant and a temporary validation receipt provided after payment"></figure>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Led it from the start: the service model, eligibility rules and cross-functional walkthroughs</dd></div>
+        <div><dt>Launched</dt><dd>April 27, 2025<br><span class="muted">Digital Dealership Registration (DDR), ServiceOntario</span></dd></div>
+        <div><dt>Worked with</dt><dd>Ministry of Transportation policy, stock partners, engineering, Audit, DDR Operations and the design team</dd></div>
+      </dl>
+    </section>
+
+    <section class="chapter">
+      <h2>The obvious option</h2>
+      <div class="chapter-body">
+        <p>In Ontario&rsquo;s Digital Dealership Registration (DDR) program, car dealers register vehicles on the spot, but commercial vehicles only up to 3,000 kg. Heavier ones need a validation sticker on the plate, renewed every 3 to 12 months.</p>
+        <p>At a ServiceOntario counter, staff hand over the sticker on the spot. Copying that in DDR meant sticker stock in every participating dealership:</p>
+        <ul>
+          <li>12 to 18+ months&rsquo; supply at each location</li>
+          <li>monthly returns for reconciliation and audit</li>
+          <li>cost per unit up from $0.25 to $1.86</li>
+          <li>the manual stock work Stock Management had just removed, back again</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>What we did instead</h2>
+      <div class="chapter-body">
+        <p>On the day, the customer needs proof that the vehicle is validated. The sticker can follow.</p>
+        <p>I designed the model around that split: the dealer prints a temporary validation for the customer to keep in the vehicle, and the permanent sticker is mailed from a central office.</p>
+        <figure class="flow">
+          <figcaption>Proof leaves with the customer; the sticker follows by mail</figcaption>
+          <div class="lane">
+            <span class="lane-label strong">At the dealership</span>
+            <ol class="steps cols-3">
+              <li>Register vehicle in DDR</li>
+              <li>Print temporary validation</li>
+              <li>Customer leaves with proof</li>
+            </ol>
+          </div>
+          <div class="lane">
+            <span class="lane-label">Central fulfilment</span>
+            <ol class="steps cols-3">
+              <li>Details sent with a reference number</li>
+              <li class="key"><b>Held 2 business days</b></li>
+              <li>Sticker mailed to customer</li>
+            </ol>
+          </div>
+          <div class="lane">
+            <span class="lane-label">If reversed during the hold</span>
+            <ol class="steps cols-3">
+              <li class="start2 branch"><b>Order stopped before fulfilment</b><small>Flagged to the DDR mailbox</small></li>
+            </ol>
+          </div>
+        </figure>
+        <figure class="frame narrow">
+          <a href="img/hcv/vehicle-weight.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/hcv/vehicle-weight.webp" alt="Vehicle information step: vehicle class with commercial selected, commercial use, and empty and registered gross weight fields, with help text saying the maximum registered gross weight in DDR is 4,500 kg" loading="lazy"></a>
+          <figcaption>Vehicle details: the help text sets the 4,500 kg limit right where dealers enter the weight.</figcaption>
+        </figure>
+        <figure class="frame">
+          <a href="img/hcv/print-receipt.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/hcv/print-receipt.webp" alt="Print temporary validation receipt step: a Print button, the question Have you printed the receipt?, and a note that the receipt must be given to the registrant before continuing" loading="lazy"></a>
+          <figcaption>The dealer can&rsquo;t finish until the temporary validation receipt is printed for the customer.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Risks we designed for</h2>
+      <div class="chapter-body">
+        <div class="risks">
+          <div class="risk">
+            <h3>Would police and counter staff accept a printed validation?</h3>
+            <p>I kept it close to the temporary validation already used in other channels, so counter staff and police would recognize it.</p>
+          </div>
+          <div class="risk">
+            <h3>Could moving a plate surprise customers with fees?</h3>
+            <p>Moving a plate to a heavier vehicle could recharge its remaining validation. I limited the first release to new plates and plates already registered at the heavier weight.</p>
+            <p class="risk-cost">Trade-off: some customers still visit a counter.</p>
+          </div>
+          <div class="risk">
+            <h3>What if a transaction is reversed after it completes?</h3>
+            <p>With stock partners, I set a two-business-day hold, so a reversed order is stopped before anything is mailed.</p>
+            <p class="risk-cost">Trade-off: every sticker arrives two days later.</p>
+          </div>
+          <div class="risk">
+            <h3>Did the rules match current policy?</h3>
+            <p>Midway through design, a policy update extended green plates to these vehicles. I caught it and revised the rules before build.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Results</h2>
+      <div class="chapter-body">
+        <p>Launched April 27, 2025 for commercial vehicles from 3,001 to 4,500 kg. Dealers register them and hand over proof of validation in the same visit.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Measure</th><th>Counter model</th><th>What shipped</th></tr></thead>
+            <tbody>
+              <tr><td>Sticker stock at dealerships</td><td>12–18+ months&rsquo; supply</td><td>None</td></tr>
+              <tr><td>Cost per unit</td><td class="num">$1.86 (projected)</td><td class="num">$0.25</td></tr>
+              <tr><td>Proof on the day</td><td>Sticker</td><td>Printed temporary validation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Results of a cross-functional program. My part: the service model and the decisions above.</p>
+      </div>
+    </section>
+
+    <section class="page-tags" aria-label="What this project involved">
+      <div class="tags"><span>Service model</span><span>Fulfilment</span><span>Policy</span></div>
+    </section>
+  </main>
+
+  <nav class="case-nav" aria-label="More case studies">
+    <a href="stock-acknowledgement.html"><small>Previous</small><span>Stock delivery confirmation</span></a>
+    <a class="next" href="wura.html"><small>Next</small><span>Wura gifting app</span></a>
+  </nav>
+
+  <footer class="site-foot"><span>© 2026 Lotanna Udoji</span><span>Toronto, ON</span></footer>
+</div>
+</body>
+</html>

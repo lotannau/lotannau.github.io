@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Lotanna Udoji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="site-head">
+    <div class="id"><a href="index.html">Lotanna U.</a></div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html" aria-current="page">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <h1>Product manager and service designer at the Government of Ontario, with a background in design and engineering.</h1>
+      <div class="copy">
+        <p>Since April 2023 I've been the product manager and service designer on a ServiceOntario program that lets car dealers register vehicles and issue plates and permits on the spot. It has grown from a 40-dealership pilot to 650+ dealerships and 250,000+ transactions. I take capabilities from discovery to release and improvement, working with design, engineering, operations, policy and audit.</p>
+        <p>Before that I was a designer: product designer on an Ontario digital service, design lead for a mobile-app MVP at Wura Technologies, and graphic designer at Rosabon Financial Services in Lagos. I hold a degree in electrical and electronics engineering from the University of Lagos, and I&rsquo;m completing an MSc in Management with Data Analytics at Keele University, UK (2026&ndash;2027).</p>
+      </div>
+    </section>
+
+    <section class="rows">
+      <h2>Experience</h2>
+      <ul>
+        <li>Senior Service Design Consultant (Product Manager)<span>Government of Ontario, Ministry of Public and Business Service Delivery and Procurement</span><span class="when">Apr 2023 – now</span></li>
+        <li>Product Designer<span>Government of Ontario, Ministry of Public and Business Service Delivery and Procurement</span><span class="when">Sep 2022 – Apr 2023</span></li>
+        <li>Product Design Lead<span>Wura Technologies</span><span class="when">Jul 2021 – Jun 2022</span></li>
+        <li>Graphic Designer<span>Rosabon Financial Services, Lagos</span><span class="when">Oct 2020 – Apr 2022</span></li>
+      </ul>
+    </section>
+
+
+
+
+    <section class="rows">
+      <h2>Skills</h2>
+      <ul>
+        <li>Product strategy<span>Discovery, roadmap planning, prioritization, requirements</span></li>
+        <li>Delivery<span>Cross-functional leadership, backlog definition, UAT, release readiness, change management</span></li>
+        <li>Research and design<span>User research, usability testing, journey mapping, service blueprinting, prototyping</span></li>
+        <li>Tools<span>Jira, Confluence, Figma, Power BI, Azure</span></li>
+      </ul>
+    </section>
+
+    <section class="rows" id="contact">
+      <h2>Contact</h2>
+      <div class="contact">
+        <div class="contact-row">
+          <span class="email" id="email">lotannaudoji@gmail.com</span>
+          <button class="btn" id="copy-email" type="button">Copy</button>
+        </div>
+        <div class="socials"><a href="https://www.linkedin.com/in/lotannaudoji" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy-email');
+    var email = document.getElementById('email');
+    if (!btn || !email) return;
+    btn.addEventListener('click', function () {
+      var reset = function () { setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+      var select = function () {
+        var r = document.createRange(); r.selectNodeContents(email);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected'; reset();
+      };
+      try {
+        navigator.clipboard.writeText(email.textContent.trim()).then(function () { btn.textContent = 'Copied'; reset(); }, select);
+      } catch (e) { select(); }
+    });
+  })();
+</script>
+
+  <footer class="site-foot"><span>© 2026 Lotanna Udoji</span><span>Toronto, ON</span></footer>
+</div>
+</body>
+</html>
