@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dealer stock management · Lotanna Udoji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="site-head">
+    <div class="id"><a href="index.html">Lotanna U.</a></div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <a class="back" href="index.html#work">← Work</a>
+
+  <main>
+    <section class="case-hero">
+      <p class="case-kicker">Dealer stock management</p>
+      <h1>Giving dealerships one place to see, order and reconcile their plate and permit stock</h1>
+      <p class="lead">Dealership staff tracked plates and permits across paper forms, their own ledger and email orders, and reconciling took hours. I led the product and designed the stock module that put it all in one dashboard. Reconciling now takes minutes.</p>
+      <div class="outcomes">
+        <div><span class="big">90% less time</span><span class="label">to reconcile a dealership&rsquo;s stock</span></div>
+        <div><span class="big">A week sooner</span><span class="label">for permit and plate delivery</span></div>
+        <div><span class="big">Nearly 4&times;</span><span class="label">the dealerships each stock analyst can support</span></div>
+      </div>
+      <p class="outcomes-note">Shown as relative changes, from program reporting.</p>
+      <figure class="cover"><div class="tile t1">
+        <div class="mock" aria-hidden="true">
+          <div class="m-card">
+            <div class="m-head"><span class="m-title">Stock</span><span class="m-sub">Recent use</span></div>
+            <div class="m-row"><span>Licence plates</span><i class="sk" style="--w:72%"></i><span class="chip ok">Available</span></div>
+            <div class="m-row"><span>Vehicle permits</span><i class="sk" style="--w:46%"></i><span class="chip warn">Needs a look</span></div>
+            <div class="m-row"><span>Order history</span><i class="sk" style="--w:58%"></i><span class="chip">View</span></div>
+            <div class="m-actions"><span class="btn-p">Place order</span><span class="btn-s">Report an issue</span></div>
+          </div>
+          <div class="m-float" style="right:-9%; bottom:-11%"><span class="dot"></span>Order sent to warehouse</div>
+        </div>
+      </div><figcaption class="mock-note">Simplified redraw of the stock dashboard.</figcaption></figure>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Product lead and product designer, discovery to launch: process maps, requirements, business rules, product design and business testing</dd></div>
+        <div><dt>Launched</dt><dd>November 2023<br><span class="muted">Digital Dealership Registration (DDR), ServiceOntario</span></dd></div>
+        <div><dt>Worked with</dt><dd>The DDR design team, engineering, stock partners, Audit and DDR Operations</dd></div>
+      </dl>
+    </section>
+
+    <section class="chapter">
+      <h2>Before</h2>
+      <div class="chapter-body">
+        <p>In Ontario&rsquo;s Digital Dealership Registration (DDR) program, car dealers register vehicles and hand over plates on the spot, so each dealership holds government plates and permits: serialized stock, accounted for like cash.</p>
+        <p>The staff member in charge checked stock on the shelf or in a ledger, filled in a weekly paper usage summary, and ordered by email, with no view of the order.</p>
+        <p>Reconciling meant comparing the shelf, the ledger, the paper summary and government records, and took hours. Stock analysts processed every form and order by hand, so each new dealership added to their workload.</p>
+        <p class="question"><strong>The question</strong>How could dealers see, order, reconcile and report their stock in one place, without each new dealership adding analyst work?</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>After</h2>
+      <div class="chapter-body">
+        <p>Rather than put each paper form online, I designed one dashboard to replace them all. Dealers see their stock, recent use and past orders, and can order or report a damaged or missing item in the same place.</p>
+        <figure class="flow">
+          <figcaption>What a dealer did before, and what they do now</figcaption>
+          <div class="lane">
+            <span class="lane-label">Before</span>
+            <ol class="steps cols-4">
+              <li>Check stock on the shelf or in own ledger</li>
+              <li>Fill in a weekly paper usage summary</li>
+              <li>Email the order</li>
+              <li>Wait, with no view of the order</li>
+            </ol>
+          </div>
+          <div class="lane">
+            <span class="lane-label strong">After</span>
+            <ol class="steps cols-4">
+              <li class="key span2"><b>One stock dashboard</b><small>See stock, order, reconcile, report</small></li>
+              <li>Order goes straight to warehouse fulfilment</li>
+              <li>Order history shows where it stands</li>
+            </ol>
+          </div>
+        </figure>
+        <p>Discovery sessions with dealers showed that one designated person usually handles stock, and some dealers reorder rarely. So the dashboard had to make sense to someone who hadn&rsquo;t opened it in months.</p>
+        <p>Dealers also get the first chance to fix problems. Gaps in serial numbers used to surface later, in an audit. Now DDR flags them to the dealer, who can issue or report the item. Low-risk cases get time to resolve rather than a hard stop, so a routine slip doesn&rsquo;t halt registrations; unresolved ones still escalate.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Trade-offs</h2>
+      <div class="chapter-body">
+        <p>Twice, the option that looked best for dealers would have pushed work onto another team.</p>
+        <div class="choices">
+          <div class="choice">
+            <div class="choice-row considered"><span class="choice-k">Considered</span><p>A custom ordering profile for each dealership, based on its usage history. My first proposal.</p></div>
+            <div class="choice-row chose"><span class="choice-k">Chose</span><p>The same ordering limits for every dealership, in the warehouse&rsquo;s pack sizes.</p></div>
+            <div class="choice-row"><span class="choice-k">Why</span><p>Analysts would have maintained every profile by hand as onboarding sped up, and the ordering system couldn&rsquo;t support it. Dealers got simpler, less tailored limits; I proposed tuning them from order history later.</p></div>
+          </div>
+          <div class="choice">
+            <div class="choice-row considered"><span class="choice-k">Considered</span><p>Bringing courier packages, which dealers order by phone or mail, into DDR, with an email request for every order.</p></div>
+            <div class="choice-row chose"><span class="choice-k">Chose</span><p>Leaving courier package ordering as it was for now, on my recommendation.</p></div>
+            <div class="choice-row"><span class="choice-k">Why</span><p>It looked like an easy win for dealers, but it would have swapped the fulfilment team&rsquo;s weekly batch for a stream of single orders. Dealers kept a phone-or-mail step.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Results</h2>
+      <div class="chapter-body">
+        <p>Dealers now reconcile their stock in about a tenth of the time. Plates and permits arrive a week sooner, because ordering moved online. The weekly paper summary, the separate ledger and email ordering are gone.</p>
+        <p>Each stock analyst can now support nearly four times as many dealerships, so the stock team doesn&rsquo;t have to grow as fast as the program.</p>
+        <p class="muted">Results of a cross-functional program. My part: the product design, how dealers order, reconcile and report stock, and the two trade-offs above.</p>
+        <p>While building it, I noticed stock became usable when it shipped, before the dealer had it. That became my next project: <a href="stock-acknowledgement.html">Stock delivery confirmation</a>.</p>
+        <p class="safe-note">This is a government program, so results are shown as relative changes and the dashboard as a simplified redraw. I&rsquo;m glad to talk through the work in more depth.</p>
+      </div>
+    </section>
+
+    <section class="page-tags" aria-label="What this project involved">
+      <div class="tags"><span>Discovery to launch</span><span>Product design</span><span>Service design</span><span>Systems integration</span></div>
+    </section>
+  </main>
+
+  <nav class="case-nav" aria-label="More case studies">
+    <a href="index.html#work"><small>Back</small><span>All work</span></a>
+    <a class="next" href="stock-acknowledgement.html"><small>Next</small><span>Stock delivery confirmation</span></a>
+  </nav>
+
+  <footer class="site-foot"><span>© 2026 Lotanna Udoji</span><span>Toronto, ON</span></footer>
+</div>
+</body>
+</html>

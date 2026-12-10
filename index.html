@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotanna Udoji</title>
+<meta name="description" content="Lotanna Udoji, product manager and service designer at the Government of Ontario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="site-head">
+    <div class="id"><a href="index.html">Lotanna U.</a></div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>I'm Lotanna, a product manager and service designer at the Government of Ontario.</h1>
+      <p>With a background in design, I take features from discovery to launch on a service that lets hundreds of Ontario dealerships register vehicles on the spot.</p>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-label">
+      <h2 class="label" id="work-label">Selected work</h2>
+      <ul class="work-cards">
+        <li><a class="wcard" href="stock-management.html">
+          <div class="wcard-img tile t1"><div class="mock" aria-hidden="true">
+            <div class="m-card">
+              <div class="m-head"><span class="m-title">Stock</span><span class="m-sub">Recent use</span></div>
+              <div class="m-row"><span>Licence plates</span><i class="sk" style="--w:72%"></i><span class="chip ok">Available</span></div>
+              <div class="m-row"><span>Vehicle permits</span><i class="sk" style="--w:46%"></i><span class="chip warn">Needs a look</span></div>
+              <div class="m-row"><span>Order history</span><i class="sk" style="--w:58%"></i><span class="chip">View</span></div>
+              <div class="m-actions"><span class="btn-p">Place order</span><span class="btn-s">Report an issue</span></div>
+            </div>
+          </div></div>
+          <div class="wcard-text"><span class="wcard-title">Dealer stock management</span><span class="wcard-cat">Product management and design</span></div>
+        </a></li>
+        <li><a class="wcard" href="stock-acknowledgement.html">
+          <div class="wcard-img tile t2"><div class="mock m-stack" aria-hidden="true">
+            <div class="m-card">
+              <div class="m-alert"><span class="dot"></span><b>Your order was delivered</b><p>Confirm receipt to start issuing this stock.</p><span class="btn-p">Confirm receipt</span></div>
+            </div>
+            <div class="m-card">
+              <div class="m-head"><span class="m-title">Assigned stock</span></div>
+              <div class="m-row"><span>Licence plates</span><i class="sk" style="--w:70%"></i><span class="chip warn">Awaiting receipt</span></div>
+            </div>
+          </div></div>
+          <div class="wcard-text"><span class="wcard-title">Stock delivery confirmation</span><span class="wcard-cat">Product management</span></div>
+        </a></li>
+        <li><a class="wcard" href="heavy-commercial-vehicles.html">
+          <div class="wcard-img tile t3"><div class="mock m3" aria-hidden="true">
+            <div class="m-doc">
+              <span class="m-title">Temporary validation</span>
+              <i class="sk" style="--w:92%"></i><i class="sk" style="--w:74%"></i><i class="sk" style="--w:84%"></i>
+              <span class="chip ok">Printed at the dealership</span>
+            </div>
+            <div class="m-card m-sticker">
+              <span class="m-title">Validation sticker</span>
+              <div class="m-steps"><div><i class="on"></i>Short hold</div><div><i></i>Mailed to customer</div></div>
+            </div>
+          </div></div>
+          <div class="wcard-text"><span class="wcard-title">Heavy vehicle registration</span><span class="wcard-cat">Product management</span></div>
+        </a></li>
+        <li><a class="wcard" href="wura.html">
+          <div class="wcard-img photo"><img src="img/card-wura.webp" alt="Wura app splash and welcome screens with the app icon" loading="lazy"></div>
+          <div class="wcard-text"><span class="wcard-title">Wura gifting app</span><span class="wcard-cat">Product design</span></div>
+        </a></li>
+        <li><a class="wcard" href="icir.html">
+          <div class="wcard-img photo"><img src="img/card-icir.webp" alt="ICIR logo mark, wordmark and Uncover the facts campaign visual" loading="lazy"></div>
+          <div class="wcard-text"><span class="wcard-title">ICIR brand identity</span><span class="wcard-cat">Brand design</span></div>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="block" id="contact" aria-labelledby="contact-label">
+      <div class="contact">
+        <h2 class="label" id="contact-label">Contact</h2>
+        <p>For product roles or projects, email me.</p>
+        <div class="contact-row">
+          <span class="email" id="email">lotannaudoji@gmail.com</span>
+          <button class="btn" id="copy-email" type="button">Copy</button>
+        </div>
+        <div class="socials"><a href="https://www.linkedin.com/in/lotannaudoji" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot"><span>© 2026 Lotanna Udoji</span><span>Toronto, ON</span></footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy-email');
+    var email = document.getElementById('email');
+    if (!btn || !email) return;
+    btn.addEventListener('click', function () {
+      var reset = function () { setTimeout(function () { btn.textContent = 'Copy'; }, 1800); };
+      var select = function () {
+        var r = document.createRange(); r.selectNodeContents(email);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selected'; reset();
+      };
+      try {
+        navigator.clipboard.writeText(email.textContent.trim()).then(function () { btn.textContent = 'Copied'; reset(); }, select);
+      } catch (e) { select(); }
+    });
+  })();
+</script>
+
+</body>
+</html>

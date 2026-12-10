@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock delivery confirmation · Lotanna Udoji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="site-head">
+    <div class="id"><a href="index.html">Lotanna U.</a></div>
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <a class="back" href="index.html#work">← Work</a>
+
+  <main>
+    <section class="case-hero">
+      <p class="case-kicker">Stock delivery confirmation</p>
+      <h1>Making government stock usable only once it's in the dealer's hands</h1>
+      <p class="lead">While building Stock Management, I noticed DDR treated stock as usable the moment it shipped. I deferred the fix when the timing was wrong, then brought it back as a check across three systems.</p>
+      <figure class="cover"><div class="tile t2">
+        <div class="mock m-stack" aria-hidden="true">
+          <div class="m-card">
+            <div class="m-alert"><span class="dot"></span><b>Your order was delivered</b><p>Confirm receipt to start issuing this stock.</p><span class="btn-p">Confirm receipt</span></div>
+          </div>
+          <div class="m-card">
+            <div class="m-head"><span class="m-title">Assigned stock</span></div>
+            <div class="m-row"><span>Licence plates</span><i class="sk" style="--w:70%"></i><span class="chip warn">Awaiting receipt</span></div>
+            <div class="m-row"><span>Vehicle permits</span><i class="sk" style="--w:52%"></i><span class="chip ok">Complete</span></div>
+          </div>
+        </div>
+      </div><figcaption class="mock-note">Simplified redraw of the delivery alert and assigned stock.</figcaption></figure>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Found the gap, ran the feasibility check, chose to defer it, then led the requirements and the design across three systems</dd></div>
+        <div><dt>Launched</dt><dd>November 2025<br><span class="muted">The dealer portal, the stock fulfilment backend system, the driver and vehicle database system and carrier tracking</span></dd></div>
+        <div><dt>Worked with</dt><dd>Stock partners, engineering, Audit and the DDR design team</dd></div>
+      </dl>
+    </section>
+
+    <section class="chapter">
+      <h2>The gap</h2>
+      <div class="chapter-body">
+        <p>In Ontario&rsquo;s Digital Dealership Registration (DDR) program, car dealers hold government plates and permits and issue them on the spot. While building Stock Management, which dealers use to order that stock, I noticed it became usable as soon as an order shipped. Nobody had confirmed the dealer had it.</p>
+        <p>For serialized government documents, who holds each one matters, and stock could show as usable while it was still in transit.</p>
+        <figure class="flow">
+          <figcaption>Four events, recorded by different systems and people. DDR treated them as one.</figcaption>
+          <ol class="steps cols-4">
+            <li><b>Shipped</b><small>Stock fulfilment backend system closes the order</small></li>
+            <li><b>Delivered</b><small>Carrier tracking</small></li>
+            <li class="key"><b>Received</b><small>Dealer has it and checks it</small></li>
+            <li><b>Usable</b><small>Driver and vehicle database system makes it available</small></li>
+          </ol>
+          <p class="flow-foot">Now stock becomes usable only after the dealer confirms receipt.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Timeline</h2>
+      <div class="chapter-body">
+        <ol class="timeline">
+          <li><span class="when">During Stock Management</span><div><p>Spotted the gap and took it to engineering for a feasibility check. A fix could work, but needed more time and would have disrupted the Stock Management roadmap.</p></div></li>
+          <li class="decision"><span class="when">Decision</span><div><p><b>Deferred it to the backlog</b> rather than force a half-designed control into that release, or drop it. Stock Management kept its scope, and the fix waited for a release with room to do it properly.</p></div></li>
+          <li><span class="when">Planning</span><div><p>Back in planning for a later release, with tight development time and dependencies on the stock fulfilment backend system. I led the requirements.</p></div></li>
+          <li><span class="when">Walkthrough</span><div><p>Ran the cross-functional walkthrough and worked through API, timing and data questions with engineering.</p></div></li>
+          <li><span class="when">Integration testing</span><div><p>Testing showed how the systems really behaved, so I revised the requirements. Once engineering clarified the order statuses, the confirmation window moved to start when an order closes, not when it ships.</p></div></li>
+          <li class="key"><span class="when">November 2025</span><div><p>Launched.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>How it works</h2>
+      <div class="chapter-body">
+        <p>When tracking shows an order delivered, the dealer gets an alert, confirms receipt, and the stock becomes available to issue.</p>
+        <figure class="frame">
+          <a href="img/stock/delivered-alert.webp" target="_blank" rel="noopener" title="Open full size"><img src="img/stock/delivered-alert.webp" alt="Homepage alert: Assign stock order. A stock order has been delivered. Visit the stock dashboard to assign the stock." loading="lazy"></a>
+          <figcaption>The alert dealers see on their homepage once tracking shows an order delivered.</figcaption>
+        </figure>
+        <figure class="flow">
+          <figcaption>Stock becomes usable only when the dealer confirms it arrived</figcaption>
+          <div class="lane">
+            <span class="lane-label strong">Confirmed</span>
+            <ol class="steps cols-4">
+              <li><b>Order closed</b><small>Confirmation window starts</small></li>
+              <li><b>Carrier: delivered</b><small>Dealer sees alert</small></li>
+              <li>Dealer confirms receipt</li>
+              <li class="key"><b>Stock usable</b><small>Order complete</small></li>
+            </ol>
+          </div>
+          <div class="lane">
+            <span class="lane-label">If unconfirmed</span>
+            <ol class="steps cols-4">
+              <li class="start2"><b>Reminder</b><small>Sent to the dealer</small></li>
+              <li><b>Follow-up</b><small>From stock partners</small></li>
+              <li><b>Escalation</b><small>Stock status changes</small></li>
+            </ol>
+          </div>
+        </figure>
+        <figure class="mockfig">
+          <div class="tile t2">
+            <div class="mock" aria-hidden="true">
+              <div class="m-card">
+                <div class="m-head"><span class="m-title">Order details</span></div>
+                <div class="m-row"><span>Order status</span><i class="sk" style="--w:0%"></i><span class="chip">Shipped</span></div>
+                <div class="m-row"><span>Delivery status</span><i class="sk" style="--w:0%"></i><span class="chip ok">Delivered</span></div>
+                <div class="m-row"><span>Tracking</span><i class="sk" style="--w:64%"></i><span class="chip">View</span></div>
+                <div class="m-actions"><span class="btn-p">Confirm receipt</span><span class="btn-s">Back to dashboard</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Order details show the order&rsquo;s status and the carrier&rsquo;s delivery status separately. Simplified redraw.</figcaption>
+        </figure>
+        <p>Dealers get a set window to confirm, with a reminder and then a follow-up from stock partners. Until they confirm, they can&rsquo;t order more plates or permits. That can hold up an urgent permit order, but it stops unverified stock piling up.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>How it&rsquo;s measured</h2>
+      <div class="chapter-body">
+        <p>These measures show whether it works.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Measure</th><th>What it shows</th></tr></thead>
+            <tbody>
+              <tr><td>Orders confirmed before the reminder</td><td>Whether dealers act without a nudge</td></tr>
+              <tr><td>Median time to confirm</td><td>How quickly custody is confirmed</td></tr>
+              <tr><td>Orders that need follow-up or escalation</td><td>How much manual follow-up remains</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Next time, I&rsquo;d agree these measures before launch, so results could be reported from day one.</p>
+        <p class="safe-note">This is a government program, so timings are described rather than given, and some screens are simplified redraws. I&rsquo;m glad to talk through the work in more depth.</p>
+      </div>
+    </section>
+
+    <section class="page-tags" aria-label="What this project involved">
+      <div class="tags"><span>Controls</span><span>Cross-system design</span><span>Requirements</span></div>
+    </section>
+  </main>
+
+  <nav class="case-nav" aria-label="More case studies">
+    <a href="stock-management.html"><small>Previous</small><span>Dealer stock management</span></a>
+    <a class="next" href="heavy-commercial-vehicles.html"><small>Next</small><span>Heavy vehicle registration</span></a>
+  </nav>
+
+  <footer class="site-foot"><span>© 2026 Lotanna Udoji</span><span>Toronto, ON</span></footer>
+</div>
+</body>
+</html>
